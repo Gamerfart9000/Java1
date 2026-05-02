@@ -1,0 +1,117 @@
+import java.util.Scanner;
+
+
+class InvalidMenuOptionException extends Exception {
+    public InvalidMenuOptionException(String message) {
+        super(message);
+    }
+}
+
+class InsufficientBalanceException extends Exception {
+    public InsufficientBalanceException(String message) {
+        super(message);
+    }
+}
+
+class MinimumBalanceException extends Exception {
+    public MinimumBalanceException(String message) {
+        super(message);
+    }
+}
+
+class NegativeAmountException extends Exception {
+    public NegativeAmountException(String message) {
+        super(message);
+    }
+}
+
+
+class BankAccount {
+    double balance;
+
+    BankAccount(double balance) throws MinimumBalanceException {
+        if (balance < 500) {
+            throw new MinimumBalanceException("Minimum balance should be 500");
+        }
+        this.balance = balance;
+    }
+
+    void deposit(double amount) throws NegativeAmountException {
+        if (amount <= 0) {
+            throw new NegativeAmountException("Deposit must be positive");
+        }
+        balance += amount;
+        System.out.println("Deposited: " + amount);
+    }
+
+    void withdraw(double amount) throws NegativeAmountException, InsufficientBalanceException {
+        if (amount <= 0) {
+            throw new NegativeAmountException("Withdrawal must be positive");
+        }
+        if (amount > balance) {
+            throw new InsufficientBalanceException("Not enough balance");
+        }
+        balance -= amount;
+        System.out.println("Withdrawn: " + amount);
+    }
+
+    void display() {
+        System.out.println("Current Balance: " + balance);
+    }
+}
+
+
+public class BankingApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            BankAccount acc = new BankAccount(1000);
+
+            System.out.println("1. Deposit\n2. Withdraw\n3. Display");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter deposit amount: ");
+                    double d = sc.nextDouble();
+                    acc.deposit(d);
+                    break;
+
+                case 2:
+                    System.out.print("Enter withdrawal amount: ");
+                    double w = sc.nextDouble();
+                    acc.withdraw(w);
+                    break;
+
+                case 3:
+                    acc.display();
+                    break;
+
+                default:
+                    throw new InvalidMenuOptionException("Invalid menu choice!");
+            }
+
+        } catch (InvalidMenuOptionException e) {
+            System.out.println("Error: " + e.getMessage());
+
+        } catch (MinimumBalanceException e) {
+            System.out.println("Error: " + e.getMessage());
+
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Error: " + e.getMessage());
+
+        } catch (NegativeAmountException e) {
+            System.out.println("Error: " + e.getMessage());
+
+        } catch (Exception e) {
+            System.out.println("Error: Invalid input!");
+
+        } finally {
+            System.out.println("Thank you for using banking services.");
+        }
+
+        sc.close();
+    }
+}
