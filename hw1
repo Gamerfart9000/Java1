@@ -1,0 +1,14 @@
+package test;
+
+public class Realhw1 {
+
+	public static void main(String[] args) {
+		int x =10;
+		int y = 4567;
+		int z = x+y;
+		
+		System.out.println("Sum" +z);
+
+	}
+
+}
